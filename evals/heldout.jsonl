@@ -1,0 +1,20 @@
+{"id": "h-dvd-period", "question": "For how long may I keep a DVD?", "section": "Loan periods", "expect": ["7"]}
+{"id": "h-guitar-renew", "question": "Can I renew a guitar twice?", "section": "Renewals", "expect": ["once"]}
+{"id": "h-reserve-max", "question": "How many reservations can I have at the same time?", "section": "Reservations", "expect": ["8"]}
+{"id": "h-late-cap", "question": "What is the most I can be charged for one late book?", "section": "Late returns", "expect": ["8.00", "8"]}
+{"id": "h-scan", "question": "Is there a charge for scanning to email?", "section": "Printing", "expect": ["free", "no charge"]}
+{"id": "h-room-ahead", "question": "How far in advance can I book a room?", "section": "Booking", "expect": ["30"]}
+{"id": "h-cedar-screen", "question": "Does the Cedar room have a screen?", "section": "Room sizes", "expect": ["no"]}
+{"id": "h-room-cancel", "question": "Is there a cost for cancelling a room two hours before the start?", "section": "Charges", "expect": ["one hour", "charged"]}
+{"id": "h-filament", "question": "Can I use my own filament in the 3D printers?", "section": "3D printers", "expect": ["not bring", "may not", "no.", "cannot"]}
+{"id": "h-laser-thick", "question": "How thick can acrylic be for the laser cutter?", "section": "Laser cutter", "expect": ["6"]}
+{"id": "h-card-expire", "question": "When does an unused library card expire?", "section": "Cards", "expect": ["3 years", "three years"]}
+{"id": "h-computer", "question": "How long can I use a public computer each day?", "section": "Internet", "expect": ["90"]}
+{"id": "h-no-magazine", "question": "For how many days are magazines lent?", "answerable": false}
+{"id": "h-no-vinyl-price", "question": "How much does a sheet of acrylic cost?", "answerable": false}
+{"id": "h-no-phone", "question": "What is the phone number of the Millbrook branch?", "answerable": false}
+{"id": "h-no-birch-projector", "question": "Which projector model is in the Birch room?", "answerable": false}
+{"id": "h-no-embroidery", "question": "Is there an embroidery machine in the makerspace?", "answerable": false}
+{"id": "h-no-student", "question": "Is there a discount for students from outside the county?", "answerable": false}
+{"id": "h-no-pin-length-max", "question": "How often must I change my PIN?", "answerable": false}
+{"id": "h-no-wifi-speed", "question": "How fast is the Wi-Fi?", "answerable": false}

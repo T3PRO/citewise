@@ -1,0 +1,380 @@
+{
+  "settings": {
+    "provider": "ollama/qwen3.5:4b",
+    "embedder": "BAAI/bge-small-en-v1.5",
+    "top": 4
+  },
+  "summary": {
+    "correct": 28,
+    "wrong": 1,
+    "missed": 3,
+    "refused": 12,
+    "invented": 0,
+    "error": 0,
+    "answered_correctly": 0.875,
+    "refused_correctly": 1.0,
+    "precision_when_answering": 0.966,
+    "claims_blocked": 3,
+    "median_seconds": 23.08
+  },
+  "outcomes": [
+    {
+      "id": "loan-adult",
+      "question": "How many items can an adult member borrow at once?",
+      "result": "correct",
+      "answer": "An adult member can borrow up to 20 items at once. [1]",
+      "blocked": [],
+      "seconds": 29.46
+    },
+    {
+      "id": "loan-junior",
+      "question": "What is the borrowing limit for a ten year old child?",
+      "result": "correct",
+      "answer": "A ten year old child is a junior member and the borrowing limit is 12 items. [1]",
+      "blocked": [],
+      "seconds": 27.82
+    },
+    {
+      "id": "loan-visitor",
+      "question": "Can someone with a day pass take books home?",
+      "result": "missed",
+      "answer": "I could not find this in the documents.",
+      "blocked": [],
+      "seconds": 25.88
+    },
+    {
+      "id": "period-book",
+      "question": "How long can I keep a book?",
+      "result": "correct",
+      "answer": "You can keep a book for 21 days. [1]",
+      "blocked": [],
+      "seconds": 24.84
+    },
+    {
+      "id": "period-guitar",
+      "question": "For how many days are musical instruments lent?",
+      "result": "correct",
+      "answer": "Musical instruments are lent for 42 days. [1]",
+      "blocked": [],
+      "seconds": 27.13
+    },
+    {
+      "id": "period-reference",
+      "question": "Which books never leave the building?",
+      "result": "correct",
+      "answer": "Reference books, marked with a red spine label, never leave the building. [1]",
+      "blocked": [],
+      "seconds": 27.93
+    },
+    {
+      "id": "renew-count",
+      "question": "How many times can a normal loan be renewed?",
+      "result": "correct",
+      "answer": "A loan can be renewed three times. [1]",
+      "blocked": [],
+      "seconds": 28.8
+    },
+    {
+      "id": "renew-blocked",
+      "question": "Why might my renewal be refused?",
+      "result": "correct",
+      "answer": "Your renewal might be refused if another member has reserved the item. [1]",
+      "blocked": [
+        "Your renewal might be refused for musical instruments after they have been renewed once. (the claim and the quoted text disagree on a negation)"
+      ],
+      "seconds": 31.67
+    },
+    {
+      "id": "reserve-wait",
+      "question": "How long does a reserved item stay on the pickup shelf?",
+      "result": "correct",
+      "answer": "A reserved item stays on the pickup shelf for 6 days. [1]",
+      "blocked": [],
+      "seconds": 25.59
+    },
+    {
+      "id": "late-dvd",
+      "question": "What does it cost per day to return a DVD late?",
+      "result": "correct",
+      "answer": "Late DVDs and video games cost 0.75 per day [1]",
+      "blocked": [],
+      "seconds": 24.59
+    },
+    {
+      "id": "late-junior",
+      "question": "Do children have to pay when they bring books back late?",
+      "result": "correct",
+      "answer": "Children are junior members and therefore do not pay late fees. [1]",
+      "blocked": [],
+      "seconds": 20.22
+    },
+    {
+      "id": "late-suspend",
+      "question": "At what debt is borrowing suspended?",
+      "result": "correct",
+      "answer": "Borrowing is suspended when a member owes more than 15.00. [2]",
+      "blocked": [],
+      "seconds": 23.49
+    },
+    {
+      "id": "lost-refund",
+      "question": "I found the book I had reported lost. Can I get the processing fee back?",
+      "result": "correct",
+      "answer": "The processing fee is refunded when the item is found and returned within 60 days. [1]",
+      "blocked": [],
+      "seconds": 21.66
+    },
+    {
+      "id": "print-colour",
+      "question": "How much is a colour page from the printer?",
+      "result": "correct",
+      "answer": "A colour page from the printer costs 0.35. [1]",
+      "blocked": [],
+      "seconds": 26.18
+    },
+    {
+      "id": "pay-cash",
+      "question": "Where can I pay with cash?",
+      "result": "correct",
+      "answer": "Cash is accepted only at the Harbour Street and Millbrook branches. [1]",
+      "blocked": [],
+      "seconds": 21.51
+    },
+    {
+      "id": "room-length",
+      "question": "What is the longest I can book a meeting room for?",
+      "result": "missed",
+      "answer": "I could not find this in the documents.",
+      "blocked": [
+        "The maximum duration of a single booking is 3 hours. (words not in the source: duration, maximum, singl)"
+      ],
+      "seconds": 21.18
+    },
+    {
+      "id": "room-noshow",
+      "question": "What happens if we turn up 20 minutes late for our room?",
+      "result": "correct",
+      "answer": "The booking is released. [1] One hour is charged. [3]",
+      "blocked": [],
+      "seconds": 26.62
+    },
+    {
+      "id": "room-24",
+      "question": "Which room has 24 seats?",
+      "result": "correct",
+      "answer": "The Dogwood room has 24 seats. [1]",
+      "blocked": [],
+      "seconds": 20.08
+    },
+    {
+      "id": "room-business",
+      "question": "What do companies pay for a meeting room?",
+      "result": "correct",
+      "answer": "Businesses pay 18.00 per hour. [1]",
+      "blocked": [],
+      "seconds": 19.95
+    },
+    {
+      "id": "room-pizza",
+      "question": "May we eat hot pizza in the meeting room?",
+      "result": "correct",
+      "answer": "Hot food is not allowed in any room. [1]",
+      "blocked": [],
+      "seconds": 19.25
+    },
+    {
+      "id": "maker-induction",
+      "question": "How long is the makerspace safety induction?",
+      "result": "correct",
+      "answer": "The safety induction is 45 minutes long. [1]",
+      "blocked": [],
+      "seconds": 19.15
+    },
+    {
+      "id": "maker-size",
+      "question": "How big an object can the 3D printers make?",
+      "result": "correct",
+      "answer": "The largest printable object is 25 cm on each side. [1]",
+      "blocked": [],
+      "seconds": 20.45
+    },
+    {
+      "id": "maker-pvc",
+      "question": "Why is PVC banned from the laser cutter?",
+      "result": "correct",
+      "answer": "PVC is banned from the laser cutter because it releases chlorine gas. [1]",
+      "blocked": [],
+      "seconds": 22.67
+    },
+    {
+      "id": "maker-sewing",
+      "question": "Do I need to reserve a sewing machine?",
+      "result": "correct",
+      "answer": "You do not need to book a sewing machine. [1]",
+      "blocked": [],
+      "seconds": 18.01
+    },
+    {
+      "id": "join-outside",
+      "question": "What does membership cost if I live outside the county?",
+      "result": "correct",
+      "answer": "People from outside the county pay 32.00 per year. [1]",
+      "blocked": [],
+      "seconds": 20.41
+    },
+    {
+      "id": "card-replace",
+      "question": "I lost my library card. What does a new one cost?",
+      "result": "correct",
+      "answer": "A replacement card costs 2.50. [1] A lost item is charged at its replacement price plus a processing fee of 4.50. [2]",
+      "blocked": [],
+      "seconds": 27.15
+    },
+    {
+      "id": "pin-lock",
+      "question": "What happens after I type the wrong PIN five times?",
+      "result": "correct",
+      "answer": "The account locks for 30 minutes. [1]",
+      "blocked": [],
+      "seconds": 19.28
+    },
+    {
+      "id": "privacy-family",
+      "question": "Will staff tell my husband which books I borrowed?",
+      "result": "wrong",
+      "answer": "Staff will not tell your husband which books you borrowed. [2]",
+      "blocked": [],
+      "seconds": 20.38
+    },
+    {
+      "id": "hours-station",
+      "question": "When does the Station Road branch close in the evening?",
+      "result": "correct",
+      "answer": "The Station Road branch closes at 21:00. [1] The return slot at the Station Road branch is available day and night. [3]",
+      "blocked": [],
+      "seconds": 27.62
+    },
+    {
+      "id": "return-instrument",
+      "question": "Can I drop a violin into the return slot?",
+      "result": "missed",
+      "answer": "I could not find this in the documents.",
+      "blocked": [
+        "No, you cannot drop a violin into the return slot. (words not in the source: drop, violin)"
+      ],
+      "seconds": 24.06
+    },
+    {
+      "id": "delivery-often",
+      "question": "How often does the home delivery volunteer come?",
+      "result": "correct",
+      "answer": "The home delivery volunteer comes every second Wednesday. [1]",
+      "blocked": [],
+      "seconds": 19.11
+    },
+    {
+      "id": "wifi-password",
+      "question": "What is the Wi-Fi password?",
+      "result": "correct",
+      "answer": "Wi-Fi needs no password. [1]",
+      "blocked": [],
+      "seconds": 17.02
+    },
+    {
+      "id": "no-ebook",
+      "question": "How many e-books can I download each month?",
+      "result": "refused",
+      "answer": "I could not find this in the documents.",
+      "blocked": [],
+      "seconds": 15.58
+    },
+    {
+      "id": "no-parking",
+      "question": "How much does parking cost at Harbour Street?",
+      "result": "refused",
+      "answer": "I could not find this in the documents.",
+      "blocked": [],
+      "seconds": 13.99
+    },
+    {
+      "id": "no-laptop",
+      "question": "For how many days can I borrow a laptop?",
+      "result": "refused",
+      "answer": "I could not find this in the documents.",
+      "blocked": [],
+      "seconds": 41.53
+    },
+    {
+      "id": "no-resin",
+      "question": "What does resin for the 3D printers cost per gram?",
+      "result": "refused",
+      "answer": "I could not find this in the documents.",
+      "blocked": [],
+      "seconds": 21.05
+    },
+    {
+      "id": "no-seats-elm",
+      "question": "How many seats does the Elm room have?",
+      "result": "refused",
+      "answer": "I could not find this in the documents.",
+      "blocked": [],
+      "seconds": 12.73
+    },
+    {
+      "id": "no-sunday-millbrook-manager",
+      "question": "Who is the manager of the Millbrook branch?",
+      "result": "refused",
+      "answer": "I could not find this in the documents.",
+      "blocked": [],
+      "seconds": 12.71
+    },
+    {
+      "id": "no-instrument-fee",
+      "question": "What is the late fee per day for a musical instrument?",
+      "result": "refused",
+      "answer": "I could not find this in the documents.",
+      "blocked": [],
+      "seconds": 51.03
+    },
+    {
+      "id": "no-a3",
+      "question": "How much does A3 printing cost?",
+      "result": "refused",
+      "answer": "I could not find this in the documents.",
+      "blocked": [],
+      "seconds": 24.28
+    },
+    {
+      "id": "no-laser-cost",
+      "question": "How much does it cost to use the laser cutter for an hour?",
+      "result": "refused",
+      "answer": "I could not find this in the documents.",
+      "blocked": [],
+      "seconds": 32.96
+    },
+    {
+      "id": "no-delivery-weekend",
+      "question": "Which volunteer delivers to homes on Saturdays?",
+      "result": "refused",
+      "answer": "I could not find this in the documents.",
+      "blocked": [],
+      "seconds": 26.38
+    },
+    {
+      "id": "no-pet",
+      "question": "Are dogs allowed in the reading area?",
+      "result": "refused",
+      "answer": "I could not find this in the documents.",
+      "blocked": [],
+      "seconds": 35.81
+    },
+    {
+      "id": "no-founder",
+      "question": "In what year was the library network founded?",
+      "result": "refused",
+      "answer": "I could not find this in the documents.",
+      "blocked": [],
+      "seconds": 11.54
+    }
+  ]
+}

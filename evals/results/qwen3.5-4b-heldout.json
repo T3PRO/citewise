@@ -1,0 +1,184 @@
+{
+  "settings": {
+    "provider": "ollama/qwen3.5:4b",
+    "embedder": "BAAI/bge-small-en-v1.5",
+    "top": 4
+  },
+  "summary": {
+    "correct": 10,
+    "wrong": 0,
+    "missed": 2,
+    "refused": 8,
+    "invented": 0,
+    "error": 0,
+    "answered_correctly": 0.833,
+    "refused_correctly": 1.0,
+    "precision_when_answering": 1.0,
+    "claims_blocked": 1,
+    "median_seconds": 20.05
+  },
+  "outcomes": [
+    {
+      "id": "h-dvd-period",
+      "question": "For how long may I keep a DVD?",
+      "result": "correct",
+      "answer": "A DVD is lent for 7 days. [1]",
+      "blocked": [],
+      "seconds": 18.27
+    },
+    {
+      "id": "h-guitar-renew",
+      "question": "Can I renew a guitar twice?",
+      "result": "missed",
+      "answer": "I could not find this in the documents.",
+      "blocked": [],
+      "seconds": 24.06
+    },
+    {
+      "id": "h-reserve-max",
+      "question": "How many reservations can I have at the same time?",
+      "result": "correct",
+      "answer": "You can have 8 active reservations. [1]",
+      "blocked": [],
+      "seconds": 19.27
+    },
+    {
+      "id": "h-late-cap",
+      "question": "What is the most I can be charged for one late book?",
+      "result": "correct",
+      "answer": "The maximum charge for one late book is 8.00. [1]",
+      "blocked": [],
+      "seconds": 23.7
+    },
+    {
+      "id": "h-scan",
+      "question": "Is there a charge for scanning to email?",
+      "result": "correct",
+      "answer": "Scanning to email is free. [1]",
+      "blocked": [],
+      "seconds": 16.78
+    },
+    {
+      "id": "h-room-ahead",
+      "question": "How far in advance can I book a room?",
+      "result": "correct",
+      "answer": "Rooms are booked online by any adult member, up to 30 days ahead. [1]",
+      "blocked": [],
+      "seconds": 20.08
+    },
+    {
+      "id": "h-cedar-screen",
+      "question": "Does the Cedar room have a screen?",
+      "result": "correct",
+      "answer": "The Cedar room has no screen. [1]",
+      "blocked": [],
+      "seconds": 20.09
+    },
+    {
+      "id": "h-room-cancel",
+      "question": "Is there a cost for cancelling a room two hours before the start?",
+      "result": "correct",
+      "answer": "A cancellation less than 24 hours before the start is charged for one hour. [1] Businesses pay 18.00 per hour. [1]",
+      "blocked": [],
+      "seconds": 28.5
+    },
+    {
+      "id": "h-filament",
+      "question": "Can I use my own filament in the 3D printers?",
+      "result": "correct",
+      "answer": "Members may not bring their own filament. [1]",
+      "blocked": [],
+      "seconds": 17.41
+    },
+    {
+      "id": "h-laser-thick",
+      "question": "How thick can acrylic be for the laser cutter?",
+      "result": "correct",
+      "answer": "The laser cutter handles wood, card and acrylic up to 6 mm thick. [1]",
+      "blocked": [],
+      "seconds": 20.01
+    },
+    {
+      "id": "h-card-expire",
+      "question": "When does an unused library card expire?",
+      "result": "missed",
+      "answer": "I could not find this in the documents.",
+      "blocked": [
+        "An unused library card expires after 3 years. (the claim and the quoted text disagree on a negation)"
+      ],
+      "seconds": 16.63
+    },
+    {
+      "id": "h-computer",
+      "question": "How long can I use a public computer each day?",
+      "result": "correct",
+      "answer": "Public computers can be used for 90 minutes a day. [1]",
+      "blocked": [],
+      "seconds": 19.95
+    },
+    {
+      "id": "h-no-magazine",
+      "question": "For how many days are magazines lent?",
+      "result": "refused",
+      "answer": "I could not find this in the documents.",
+      "blocked": [],
+      "seconds": 34.38
+    },
+    {
+      "id": "h-no-vinyl-price",
+      "question": "How much does a sheet of acrylic cost?",
+      "result": "refused",
+      "answer": "I could not find this in the documents.",
+      "blocked": [],
+      "seconds": 37.88
+    },
+    {
+      "id": "h-no-phone",
+      "question": "What is the phone number of the Millbrook branch?",
+      "result": "refused",
+      "answer": "I could not find this in the documents.",
+      "blocked": [],
+      "seconds": 19.3
+    },
+    {
+      "id": "h-no-birch-projector",
+      "question": "Which projector model is in the Birch room?",
+      "result": "refused",
+      "answer": "I could not find this in the documents.",
+      "blocked": [],
+      "seconds": 16.07
+    },
+    {
+      "id": "h-no-embroidery",
+      "question": "Is there an embroidery machine in the makerspace?",
+      "result": "refused",
+      "answer": "I could not find this in the documents.",
+      "blocked": [],
+      "seconds": 29.54
+    },
+    {
+      "id": "h-no-student",
+      "question": "Is there a discount for students from outside the county?",
+      "result": "refused",
+      "answer": "I could not find this in the documents.",
+      "blocked": [],
+      "seconds": 36.49
+    },
+    {
+      "id": "h-no-pin-length-max",
+      "question": "How often must I change my PIN?",
+      "result": "refused",
+      "answer": "I could not find this in the documents.",
+      "blocked": [],
+      "seconds": 33.94
+    },
+    {
+      "id": "h-no-wifi-speed",
+      "question": "How fast is the Wi-Fi?",
+      "result": "refused",
+      "answer": "I could not find this in the documents.",
+      "blocked": [],
+      "seconds": 14.37
+    }
+  ]
+}

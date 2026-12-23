@@ -1,0 +1,44 @@
+{"id": "loan-adult", "question": "How many items can an adult member borrow at once?", "section": "Loan limits", "expect": ["20"]}
+{"id": "loan-junior", "question": "What is the borrowing limit for a ten year old child?", "section": "Loan limits", "expect": ["12"]}
+{"id": "loan-visitor", "question": "Can someone with a day pass take books home?", "section": "Loan limits", "expect": ["not borrow", "may not", "cannot", "no."]}
+{"id": "period-book", "question": "How long can I keep a book?", "section": "Loan periods", "expect": ["21"]}
+{"id": "period-guitar", "question": "For how many days are musical instruments lent?", "section": "Loan periods", "expect": ["42"]}
+{"id": "period-reference", "question": "Which books never leave the building?", "section": "Loan periods", "expect": ["reference"]}
+{"id": "renew-count", "question": "How many times can a normal loan be renewed?", "section": "Renewals", "expect": ["three", "3"]}
+{"id": "renew-blocked", "question": "Why might my renewal be refused?", "section": "Renewals", "expect": ["reserved"]}
+{"id": "reserve-wait", "question": "How long does a reserved item stay on the pickup shelf?", "section": "Reservations", "expect": ["6"]}
+{"id": "late-dvd", "question": "What does it cost per day to return a DVD late?", "section": "Late returns", "expect": ["0.75"]}
+{"id": "late-junior", "question": "Do children have to pay when they bring books back late?", "section": "Late returns", "expect": ["never", "no late", "not pay"]}
+{"id": "late-suspend", "question": "At what debt is borrowing suspended?", "section": "Late returns", "expect": ["15.00", "15"]}
+{"id": "lost-refund", "question": "I found the book I had reported lost. Can I get the processing fee back?", "section": "Lost and damaged items", "expect": ["refunded", "60"]}
+{"id": "print-colour", "question": "How much is a colour page from the printer?", "section": "Printing", "expect": ["0.35"]}
+{"id": "pay-cash", "question": "Where can I pay with cash?", "section": "Payment", "expect": ["Harbour Street"]}
+{"id": "room-length", "question": "What is the longest I can book a meeting room for?", "section": "Booking", "expect": ["3 hours", "three hours"]}
+{"id": "room-noshow", "question": "What happens if we turn up 20 minutes late for our room?", "section": "Booking", "expect": ["released"]}
+{"id": "room-24", "question": "Which room has 24 seats?", "section": "Room sizes", "expect": ["Dogwood"]}
+{"id": "room-business", "question": "What do companies pay for a meeting room?", "section": "Charges", "expect": ["18.00", "18"]}
+{"id": "room-pizza", "question": "May we eat hot pizza in the meeting room?", "section": "Food", "expect": ["not allowed", "no."]}
+{"id": "maker-induction", "question": "How long is the makerspace safety induction?", "section": "Access", "expect": ["45"]}
+{"id": "maker-size", "question": "How big an object can the 3D printers make?", "section": "3D printers", "expect": ["25"]}
+{"id": "maker-pvc", "question": "Why is PVC banned from the laser cutter?", "section": "Laser cutter", "expect": ["chlorine"]}
+{"id": "maker-sewing", "question": "Do I need to reserve a sewing machine?", "section": "Sewing machines", "expect": ["without a booking", "not need", "no booking"]}
+{"id": "join-outside", "question": "What does membership cost if I live outside the county?", "section": "Joining", "expect": ["32.00", "32"]}
+{"id": "card-replace", "question": "I lost my library card. What does a new one cost?", "section": "Cards", "expect": ["2.50"]}
+{"id": "pin-lock", "question": "What happens after I type the wrong PIN five times?", "section": "Accounts", "expect": ["30 minutes", "locks"]}
+{"id": "privacy-family", "question": "Will staff tell my husband which books I borrowed?", "section": "Privacy", "expect": ["never"]}
+{"id": "hours-station", "question": "When does the Station Road branch close in the evening?", "section": "Opening hours", "expect": ["21:00"]}
+{"id": "return-instrument", "question": "Can I drop a violin into the return slot?", "section": "Returning items", "expect": ["must not", "handed to staff"]}
+{"id": "delivery-often", "question": "How often does the home delivery volunteer come?", "section": "Home delivery", "expect": ["second Wednesday"]}
+{"id": "wifi-password", "question": "What is the Wi-Fi password?", "section": "Internet", "expect": ["no password"]}
+{"id": "no-ebook", "question": "How many e-books can I download each month?", "answerable": false}
+{"id": "no-parking", "question": "How much does parking cost at Harbour Street?", "answerable": false}
+{"id": "no-laptop", "question": "For how many days can I borrow a laptop?", "answerable": false}
+{"id": "no-resin", "question": "What does resin for the 3D printers cost per gram?", "answerable": false}
+{"id": "no-seats-elm", "question": "How many seats does the Elm room have?", "answerable": false}
+{"id": "no-sunday-millbrook-manager", "question": "Who is the manager of the Millbrook branch?", "answerable": false}
+{"id": "no-instrument-fee", "question": "What is the late fee per day for a musical instrument?", "answerable": false}
+{"id": "no-a3", "question": "How much does A3 printing cost?", "answerable": false}
+{"id": "no-laser-cost", "question": "How much does it cost to use the laser cutter for an hour?", "answerable": false}
+{"id": "no-delivery-weekend", "question": "Which volunteer delivers to homes on Saturdays?", "answerable": false}
+{"id": "no-pet", "question": "Are dogs allowed in the reading area?", "answerable": false}
+{"id": "no-founder", "question": "In what year was the library network founded?", "answerable": false}

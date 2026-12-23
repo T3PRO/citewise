@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>citewise</title>
+<style>
+:root { color-scheme: light dark; --bg: #f7f6f2; --card: #fff; --ink: #1d2320; --dim: #5e6963;
+  --line: #dcdcd3; --accent: #0b6b50; --mark: #ffe58a; --bad: #a3341f; }
+@media (prefers-color-scheme: dark) { :root { --bg: #141816; --card: #1c211f; --ink: #e8ece9;
+  --dim: #9aa69f; --line: #323a36; --accent: #5fcfa8; --mark: #6b5710; --bad: #f0937f; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 system-ui, sans-serif; }
+main { max-width: 1120px; margin: 0 auto; padding: 32px 20px 64px; }
+header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+h1 { font-size: 22px; margin: 0; }
+h2 { font-size: 14px; color: var(--dim); font-weight: 600; margin: 0 0 12px; }
+#status { color: var(--dim); font-size: 14px; }
+form { display: flex; gap: 8px; margin: 20px 0 28px; }
+input { flex: 1; min-width: 0; padding: 12px 14px; font: inherit; color: inherit;
+  background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
+button { font: inherit; cursor: pointer; }
+form button { padding: 0 22px; border: 0; border-radius: 8px; background: var(--accent);
+  color: var(--bg); font-weight: 600; }
+form button:disabled { opacity: .55; cursor: wait; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.columns { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
+@media (max-width: 760px) { .columns { grid-template-columns: 1fr; } }
+#answer { font-size: 19px; }
+.sentence { display: block; width: 100%; text-align: left; background: none; color: inherit;
+  border: 0; border-left: 3px solid var(--line); padding: 6px 14px; margin-bottom: 8px; }
+.sentence[aria-pressed=true] { border-color: var(--accent); background: var(--card); }
+.sentence sup { color: var(--accent); font-weight: 700; margin-left: 4px; }
+.source { background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+  padding: 14px 16px; margin-bottom: 12px; }
+.source.active { border-color: var(--accent); }
+.source strong { display: block; font-size: 15px; }
+.source small { color: var(--dim); }
+.source p { white-space: pre-wrap; overflow-wrap: anywhere; margin: 8px 0 0; font-size: 15px; }
+mark { background: var(--mark); color: inherit; border-radius: 2px; }
+#blocked { margin-top: 24px; font-size: 15px; }
+#blocked s { color: var(--dim); }
+#blocked span, .error { color: var(--bad); }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <header><h1>citewise</h1><span id="status"></span></header>
+  <form id="form">
+    <input id="question" aria-label="Question" maxlength="500" required autofocus
+      placeholder="Ask about your documents">
+    <button id="send">Ask</button>
+  </form>
+  <div class="columns" id="result" hidden>
+    <section aria-live="polite">
+      <h2 id="summary"></h2>
+      <div id="answer"></div>
+      <div id="blocked"></div>
+    </section>
+    <section><h2>Passages the model was given</h2><div id="sources"></div></section>
+  </div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const make = (tag, text = "", name = "") => {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  if (name) node.className = name;
+  return node;
+};
+
+function highlighted(text, quote) {
+  const body = make("p");
+  const pattern = quote.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "\\s+");
+  const match = quote && text.match(new RegExp(pattern));
+  if (!match) { body.textContent = text; return body; }
+  const end = match.index + match[0].length;
+  body.append(text.slice(0, match.index), make("mark", match[0]), text.slice(end));
+  return body;
+}
+
+function drawSources(sources, sentence) {
+  $("sources").replaceChildren(...sources.map(source => {
+    const active = sentence && sentence.source === source.number;
+    const card = make("div", "", active ? "source active" : "source");
+    card.append(make("strong", `[${source.number}] ${source.heading || source.document}`));
+    const rank = [["keyword", source.keyword_rank], ["meaning", source.vector_rank]]
+      .filter(([, value]) => value).map(([name, value]) => `${name} rank ${value}`).join(", ");
+    card.append(make("small", `${source.document}, ${source.location} (${rank})`));
+    card.append(highlighted(source.text, active ? sentence.quote : ""));
+    return card;
+  }));
+}
+
+function draw(reply) {
+  const count = reply.sentences.length;
+  $("summary").textContent = reply.refused ? "No supported answer"
+    : `${count} checked sentence${count === 1 ? "" : "s"}, ${reply.seconds} s`;
+  const buttons = reply.sentences.map(sentence => {
+    const button = make("button", sentence.text, "sentence");
+    button.append(make("sup", `[${sentence.source}]`));
+    button.onclick = () => {
+      buttons.forEach(other => other.setAttribute("aria-pressed", other === button));
+      drawSources(reply.sources, sentence);
+    };
+    return button;
+  });
+  $("answer").replaceChildren(...(buttons.length ? buttons : [make("p", reply.text)]));
+  $("blocked").replaceChildren(...reply.blocked.map(sentence => {
+    const row = make("p");
+    row.append(make("span", "Blocked: "), make("s", sentence.text), ` ${sentence.reason}`);
+    return row;
+  }));
+  if (buttons.length) buttons[0].click(); else drawSources(reply.sources);
+}
+
+$("form").onsubmit = async event => {
+  event.preventDefault();
+  $("send").disabled = true;
+  $("send").textContent = "Reading";
+  try {
+    const response = await fetch("/ask", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question: $("question").value }),
+    });
+    const reply = await response.json();
+    if (!response.ok) throw new Error(typeof reply.detail === "string" ? reply.detail : "Invalid question");
+    draw(reply);
+  } catch (error) {
+    $("summary").textContent = "";
+    $("answer").replaceChildren(make("p", error.message, "error"));
+    $("blocked").replaceChildren();
+    $("sources").replaceChildren();
+  }
+  $("result").hidden = false;
+  $("send").disabled = false;
+  $("send").textContent = "Ask";
+};
+
+const linked = new URLSearchParams(location.search).get("q");
+if (linked) {
+  $("question").value = linked;
+  $("form").requestSubmit();
+}
+
+fetch("/health").then(r => r.json()).then(h => {
+  $("status").textContent = `${h.documents} documents, ${h.provider}`;
+});
+</script>
+</body>
+</html>
